@@ -1,630 +1,384 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Szymon Linda — Cybersecurity</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Syne:wght@400;700;800&display=swap"
-            rel="stylesheet"
-        />
-        <link rel="icon" type="image/x-icon" href="favicon.ico" />
-        <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Szymon Linda | Cybersecurity</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
 
-        <link rel="stylesheet" href="style.css" />
-    </head>
-    <body>
-        <nav>
-            <div class="nav-logo">
-                <a href="#hero">SL<span>_</span></a>
-            </div>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12px;
+            line-height: 14px;
+            letter-spacing: -0.01em;
+            color: #000;
+            background: #fff;
+        }
 
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#certificates">Certificates</a></li>
-                <li><a href="#contact">Contact</a></li>
+        h1, h2, h3 {
+            font-size: inherit;
+            font-weight: 600;
+            line-height: 14px;
+            margin: 0;
+            transform-origin: left center;
+            transform: scaleX(0.85);
+        }
+
+        p, li {
+            transform-origin: left center;
+            transform: scaleX(0.95);
+        }
+
+        p, ul { margin: 0; }
+        ul { list-style: none; padding: 0; }
+
+        a { color: inherit; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        code { font-family: inherit; }
+
+        main { padding: 40px 35px; }
+        @media (min-width: 800px) {
+            main { padding: 65px 50px; }
+        }
+
+        .page { max-width: 440px; }
+
+        .gap-1 { margin-top: 14px; }
+        .gap-2 { margin-top: 28px; }
+        .gap-4 { margin-top: 56px; }
+        .gap-6 { margin-top: 84px; }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 2em;
+        }
+        li.row { transform: none; }
+        li.row > span { transform-origin: left center; transform: scaleX(0.95); }
+        .row .end {
+            text-align: right;
+            white-space: nowrap;
+            transform-origin: right center;
+        }
+        .row ul.end li { transform-origin: right center; }
+
+        .num {
+            display: inline-block;
+            width: 2.4em;
+            font-weight: 400;
+        }
+
+        .mark {
+            display: none;
+            position: fixed;
+            right: 50px;
+            bottom: 44px;
+            font-weight: 600;
+        }
+        @media (min-width: 800px) {
+            .mark { display: block; }
+        }
+    </style>
+</head>
+<body>
+<main>
+<div class="page">
+
+    <div id="name">
+        <h1>Szymon Linda</h1>
+        <p>Cybersecurity student at PWr and IAM intern at Schaeffler. Wrocław, Poland.</p>
+    </div>
+
+    <div class="row gap-4">
+        <div id="sections">
+            <ul class="nav-list">
+                <li><span class="num">001</span><a href="#about">About</a></li>
+                <li><span class="num">010</span><a href="#skills">Skills</a></li>
+                <li><span class="num">011</span><a href="#experience">Experience</a></li>
+                <li><span class="num">100</span><a href="#projects">Projects</a></li>
+                <li><span class="num">101</span><a href="#education">Education</a></li>
+                <li><span class="num">110</span><a href="#certificates">Certificates</a></li>
+                <li><span class="num">111</span><a href="#contact">Contact</a></li>
             </ul>
-            <button
-                class="theme-toggle"
-                id="themeToggle"
-                aria-label="Toggle theme"
-            >
-                <!-- moon = go dark, sun = go light -->
-                <span class="icon-moon">☽</span>
-                <span class="icon-sun">☀</span>
-            </button>
-        </nav>
+        </div>
 
-        <!-- HERO -->
-        <section id="hero">
-            <div class="hero-grid-bg"></div>
-            <div class="hero-glow"></div>
-            <div class="hero-content">
-                <div class="hero-tag">Cybersecurity Student & Developer</div>
-                <h1 class="hero-name">
-                    Szymon<br /><span class="accent">Linda</span
-                    ><span class="cursor"></span>
-                </h1>
-                <p class="hero-bio">
-                    2nd-year <strong>Cybersecurity student</strong> at Wrocław
-                    University of Science and Technology. I build security
-                    tools: network monitors, system daemons, shells in C.
-                    Currently working an IAM internship at Schaeffler while
-                    finishing <strong>Lynx</strong>, a Linux HIDS daemon I'm
-                    writing from scratch.
-                </p>
-                <div class="hero-links">
-                    <a
-                        class="btn btn-primary"
-                        href="https://github.com/szymnli"
-                        target="_blank"
-                        rel="noopener"
-                    >
-                        <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="currentColor"
-                        >
-                            <path
-                                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"
-                            />
-                        </svg>
-                        GitHub
-                    </a>
-                    <a
-                        class="btn btn-outline"
-                        href="https://www.linkedin.com/in/szymon-linda-279735296"
-                        target="_blank"
-                        rel="noopener"
-                    >
-                        <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="currentColor"
-                        >
-                            <path
-                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                            />
-                        </svg>
-                        LinkedIn
-                    </a>
-                    <a class="btn btn-outline" href="#projects">
-                        View Projects ↓
-                    </a>
-                </div>
-            </div>
-            <div class="hero-status">
-                <span class="status-dot"></span>
-                Open to junior roles &amp; internships
-            </div>
-        </section>
+        <div id="links">
+            <ul id="links-list" class="end">
+                <li id="github"><a href="https://github.com/szymnli">GitHub</a></li>
+                <li id="linkedin"><a href="https://www.linkedin.com/in/szymon-linda-279735296">LinkedIn</a></li>
+                <li id="credly"><a href="https://www.credly.com/users/szymon-linda">Credly</a></li>
+                <li id="email"><a href="mailto:szymon.linda03@gmail.com">szymon.linda03@gmail.com</a></li>
+            </ul>
+        </div>
+    </div>
 
-        <!-- ABOUT -->
-        <section id="about">
-            <div class="container">
-                <div class="section-label">01 // About</div>
-                <h2 class="section-title">Who I Am</h2>
-                <div class="about-grid reveal">
-                    <div class="about-text">
-                        <p>
-                            I study cybersecurity engineering at Wrocław
-                            University of Science and Technology. The program
-                            covers the usual suspects:
-                            <span class="highlight"
-                                >network security, OS internals, PKI, forensics,
-                                cryptography</span
-                            >. It's decent on theory; I try to make up the gap
-                            on the practical side.
-                        </p>
-                        <p>
-                            Most of what I've learned about security came from
-                            building things and breaking them in VMs. Writing a
-                            Unix shell in
-                            <span class="highlight">C</span> tought me more
-                            about process management than any lecture. Same with
-                            building a <span class="highlight">NIDS</span>, I've
-                            started caring a lot more about TCP flags.
-                        </p>
-                        <p>
-                            I daily drive <span class="highlight">Linux</span>,
-                            use QEMU/KVM for lab work, and have a Windows
-                            dual-boot for when I need it. My current focus is
-                            IAM at Schaeffler during the day and
-                            <span class="highlight">Lynx</span> (my HIDS daemon)
-                            in the evenings.
-                        </p>
-                    </div>
-                    <div class="about-stats">
-                        <div class="stat-box">
-                            <span class="stat-num">6</span>
-                            <span class="stat-label">Public Projects</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-num">2nd</span>
-                            <span class="stat-label">Year at PWr CBE</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-num">3+</span>
-                            <span class="stat-label">Languages Used</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-num">4yr</span>
-                            <span class="stat-label">Industry Experience</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <div id="about" class="gap-6">
+        <h2><span class="num">001</span>About me</h2>
+        <p class="gap-1">
+            I'm a 3rd-year cybersecurity student at Wrocław University of
+            Science and Technology. The program covers network security, OS
+            internals, PKI, forensics and cryptography.
+        </p>
+        <p class="gap-1">
+            Since March 2026 I've been an IAM intern at Schaeffler, managing
+            users and roles in Active Directory, Entra ID, SAP and Saviynt.
+            Before that I spent three and a half years on the IT service desk
+            at International Paper.
+        </p>
+        <p class="gap-1">
+            Outside of work I build security tools. Writing a Unix shell in C
+            taught me more about processes than any lecture did, and building a
+            NIDS made me care a lot more about TCP flags. I use Linux daily and
+            run my labs in QEMU/KVM.
+        </p>
+    </div>
 
-        <!-- SKILLS -->
-        <section id="skills">
-            <div class="container">
-                <div class="section-label">02 // Skills</div>
-                <h2 class="section-title">Technical Stack</h2>
-                <div class="skills-grid reveal">
-                    <div class="skill-category">
-                        <div class="skill-category-title">// Security</div>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Network Analysis</span>
-                            <span class="skill-tag">NIDS / HIDS</span>
-                            <span class="skill-tag">Digital Forensics</span>
-                            <span class="skill-tag">Volatility 3</span>
-                            <span class="skill-tag">Wireshark</span>
-                            <span class="skill-tag">Nmap</span>
-                            <span class="skill-tag">PKI / OpenSSL</span>
-                            <span class="skill-tag">Password Cracking</span>
-                            <span class="skill-tag">Log Analysis</span>
-                            <span class="skill-tag">Active Directory</span>
-                            <span class="skill-tag">Entra ID</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <div class="skill-category-title">// Programming</div>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">C</span>
-                            <span class="skill-tag">Bash / Shell</span>
-                            <span class="skill-tag">Scapy</span>
-                            <span class="skill-tag">inotify</span>
-                            <span class="skill-tag">YAML / JSON</span>
-                            <span class="skill-tag">Git</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <div class="skill-category-title">
-                            // Systems & Networking
-                        </div>
-                        <div class="skill-tags">
-                            <span class="skill-tag"
-                                >Linux (Arch / Kali / Debian)</span
-                            >
-                            <span class="skill-tag">QEMU / KVM</span>
-                            <span class="skill-tag">OSPFv2 / RIPv2</span>
-                            <span class="skill-tag">Cisco Packet Tracer</span>
-                            <span class="skill-tag">TCP/IP</span>
-                            <span class="skill-tag">Btrfs</span>
-                            <span class="skill-tag">Windows Forensics</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <div class="skill-category-title">// IAM & IT Ops</div>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Identity Governance</span>
-                            <span class="skill-tag">Access Management</span>
-                            <span class="skill-tag">Incident Handling</span>
-                            <span class="skill-tag">ITSM / Service Desk</span>
-                            <span class="skill-tag">FTK Imager</span>
-                            <span class="skill-tag">John the Ripper</span>
-                            <span class="skill-tag">Hashcat</span>
-                            <span class="skill-tag">VeraCrypt</span>
-                            <span class="skill-tag">GPG</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <div id="skills" class="gap-6">
+        <h2><span class="num">010</span>Skills</h2>
 
-        <!-- EXPERIENCE -->
-        <section id="experience">
-            <div class="container">
-                <div class="section-label">03 // Experience</div>
-                <h2 class="section-title">Work History</h2>
-                <div class="timeline reveal">
-                    <div class="timeline-item">
-                        <div class="timeline-date">
-                            Mar 2026 — Present · Wrocław, Poland (Hybrid)
-                        </div>
-                        <div class="timeline-role">
-                            Identity Governance &amp; Administration
-                        </div>
-                        <div class="timeline-org">Schaeffler</div>
-                        <div class="timeline-desc">
-                            Working on IAM incidents and service requests — user
-                            accounts, access rights, identity system issues.
-                            Day-to-day involves monitoring and maintaining
-                            Active Directory and Entra ID, handling requests
-                            that come in, and making sure things don't quietly
-                            break. Also involved in process documentation and
-                            working with other IT teams on access compliance.
-                        </div>
-                    </div>
+        <h3 class="gap-2">Security</h3>
+        <ul class="gap-1">
+            <li>Network analysis (Wireshark, Nmap)</li>
+            <li>Intrusion detection (NIDS / HIDS)</li>
+            <li>Digital forensics (Volatility 3, FTK Imager)</li>
+            <li>Malware analysis basics (IDA Free, ANY.RUN, MobSF)</li>
+            <li>PKI and OpenSSL</li>
+            <li>Password cracking (John the Ripper, Hashcat)</li>
+            <li>Log analysis</li>
+        </ul>
 
-                    <div class="timeline-item">
-                        <div class="timeline-date">
-                            Oct 2022 — Mar 2026 · 3 yrs 5 mos · Kraków, Poland
-                            (Hybrid)
-                        </div>
-                        <div class="timeline-role">IT Service Desk</div>
-                        <div class="timeline-org">International Paper</div>
-                        <div class="timeline-desc">
-                            First real IT job. Monitored the service desk and
-                            Digital Command Center, triaged incidents, and did
-                            first-line support for users across multiple
-                            countries. Learned to prioritize fast, escalate
-                            correctly, and stay calm when five things broke at
-                            once. Worked with both internal teams and external
-                            providers to get services back up.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <h3 class="gap-2">Identity and access</h3>
+        <ul class="gap-1">
+            <li>Active Directory</li>
+            <li>Microsoft Entra ID</li>
+            <li>Saviynt (identity governance)</li>
+            <li>LDAP (Apache Directory Studio)</li>
+            <li>SAP user and role administration</li>
+            <li>ServiceNow</li>
+        </ul>
 
-        <!-- PROJECTS -->
-        <section id="projects">
-            <div class="container">
-                <div class="section-label">04 // Projects</div>
-                <h2 class="section-title">What I've Built</h2>
-                <div class="projects-grid reveal">
-                    <!-- Lynx -->
-                    <div class="project-card">
-                        <div class="project-lang lang-python">Python</div>
-                        <div class="project-name">Lynx</div>
-                        <p class="project-desc">
-                            A Linux HIDS daemon that watches the filesystem and
-                            running processes in real time.
-                        </p>
-                        <ul class="project-features">
-                            <li>inotify-based filesystem event monitoring</li>
-                            <li>
-                                SHA-256 integrity checking against a saved
-                                baseline
-                            </li>
-                            <li>
-                                Process monitoring — flags new root processes
-                                and deleted binaries
-                            </li>
-                            <li>SUID binary tracking</li>
-                            <li>Structured JSON logging, YAML config</li>
-                        </ul>
-                        <div class="project-footer">
-                            <span class="project-badge badge-active"
-                                >Complete</span
-                            >
-                            <a
-                                class="project-link"
-                                href="https://github.com/szymnli/Lynx"
-                                target="_blank"
-                                rel="noopener"
-                            >
-                                github.com ↗
-                            </a>
-                        </div>
-                    </div>
+        <h3 class="gap-2">Programming</h3>
+        <ul class="gap-1">
+            <li>Python (Scapy, inotify, matplotlib)</li>
+            <li>C</li>
+            <li>Bash</li>
+            <li>Git, GitHub Actions</li>
+        </ul>
 
-                    <!-- NIDS -->
-                    <div class="project-card">
-                        <div class="project-lang lang-python">Python</div>
-                        <div class="project-name">
-                            Network Intrusion Detection System
-                        </div>
-                        <p class="project-desc">
-                            Live packet capture tool that detects port scans,
-                            SYN floods, ICMP sweeps, and DNS queries to known
-                            malicious domains. Pulls threat intel from Abuse.ch
-                            URLhaus on startup.
-                        </p>
-                        <ul class="project-features">
-                            <li>Port scan, SYN flood, ICMP sweep detection</li>
-                            <li>
-                                DNS blocklist via Abuse.ch URLhaus (live feed)
-                            </li>
-                            <li>Rich terminal UI, Pandas CSV logging</li>
-                            <li>Built with Scapy on Linux</li>
-                        </ul>
-                        <div class="project-footer">
-                            <span class="project-badge badge-complete"
-                                >Complete</span
-                            >
-                            <a
-                                class="project-link"
-                                href="https://github.com/szymnli/Network-Intrusion-Detection-System"
-                                target="_blank"
-                                rel="noopener"
-                            >
-                                github.com ↗
-                            </a>
-                        </div>
-                    </div>
+        <h3 class="gap-2">Systems and networking</h3>
+        <ul class="gap-1">
+            <li>Linux (Arch, Kali, Debian), systemd</li>
+            <li>QEMU/KVM, Docker</li>
+            <li>iptables, TCP/IP</li>
+            <li>OSPF, RIP, STP, Cisco Packet Tracer</li>
+            <li>AWS security basics (VPC, S3, KMS, CloudTrail)</li>
+        </ul>
 
-                    <!-- szsh -->
-                    <div class="project-card">
-                        <div class="project-lang lang-c">C</div>
-                        <div class="project-name">szsh</div>
-                        <p class="project-desc">
-                            A Unix shell written in C. Mostly an exercise in
-                            understanding what actually happens when you type a
-                            command — fork, exec, wait, and all the plumbing
-                            between them.
-                        </p>
-                        <ul class="project-features">
-                            <li>Command parsing and execution</li>
-                            <li>fork/exec process model</li>
-                            <li>Built-in commands, I/O handling</li>
-                        </ul>
-                        <div class="project-footer">
-                            <span class="project-badge badge-complete"
-                                >Complete</span
-                            >
-                            <a
-                                class="project-link"
-                                href="https://github.com/szymnli/szsh"
-                                target="_blank"
-                                rel="noopener"
-                            >
-                                github.com ↗
-                            </a>
-                        </div>
-                    </div>
+        <h3 class="gap-2">Languages</h3>
+        <ul class="gap-1">
+            <li>Polish (native)</li>
+            <li>English (C1)</li>
+            <li>German (basic)</li>
+        </ul>
+    </div>
 
-                    <!-- syshealth -->
-                    <div class="project-card">
-                        <div class="project-lang lang-shell">Shell</div>
-                        <div class="project-name">syshealth</div>
-                        <p class="project-desc">
-                            Bash utility for checking system health at a glance.
-                            CPU, memory, disk, network — plus threshold alerts
-                            when something looks off.
-                        </p>
-                        <ul class="project-features">
-                            <li>CPU, memory, disk, and network metrics</li>
-                            <li>Threshold-based alerting</li>
-                            <li>Clean terminal output</li>
-                        </ul>
-                        <div class="project-footer">
-                            <span class="project-badge badge-complete"
-                                >Complete</span
-                            >
-                            <a
-                                class="project-link"
-                                href="https://github.com/szymnli/syshealth"
-                                target="_blank"
-                                rel="noopener"
-                            >
-                                github.com ↗
-                            </a>
-                        </div>
-                    </div>
+    <div id="experience" class="gap-6">
+        <h2><span class="num">011</span>Experience</h2>
 
-                    <!-- dotfiles -->
-                    <div class="project-card">
-                        <div class="project-lang lang-shell">Shell</div>
-                        <div class="project-name">dotfiles</div>
-                        <p class="project-desc">
-                            My personal config files with a Bash deployment
-                            manager. Catppuccin Mocha theme across Kitty and
-                            Neovim. More time goes into this than I'd like to
-                            admit.
-                        </p>
-                        <ul class="project-features">
-                            <li>Neovim setup with lazy.nvim</li>
-                            <li>Automated deployment script</li>
-                        </ul>
-                        <div class="project-footer">
-                            <span class="project-badge badge-active"
-                                >Maintained</span
-                            >
-                            <a
-                                class="project-link"
-                                href="https://github.com/szymnli/dotfiles"
-                                target="_blank"
-                                rel="noopener"
-                            >
-                                github.com ↗
-                            </a>
-                        </div>
-                    </div>
+        <div class="row gap-2">
+            <h3>Identity Governance &amp; Administration Intern</h3>
+            <span class="end">Mar 2026 to now</span>
+        </div>
+        <p>Schaeffler · Wrocław, hybrid</p>
+        <p class="gap-1">
+            I handle IAM incidents and service requests: user accounts, access
+            rights and problems with identity systems. Most days I'm working
+            through tickets in ServiceNow and managing users and roles across
+            Active Directory, Entra ID, SAP and Saviynt. For anything directly
+            in the directory, I connect over LDAP with Apache Directory Studio.
+            I also write process documentation and reports, and work with other
+            IT teams to keep access in line with security policy.
+        </p>
 
-                    <!-- password-manager -->
-                    <div class="project-card">
-                        <div class="project-lang lang-python">Python</div>
-                        <div class="project-name">password-manager</div>
-                        <p class="project-desc">
-                            Simple CLI password manager in Python. Encrypted
-                            storage, key derivation, basic CRUD. Good exercise
-                            in applying crypto primitives to something that
-                            actually has to work.
-                        </p>
-                        <ul class="project-features">
-                            <li>Encrypted credential storage</li>
-                            <li>CLI interface for CRUD operations</li>
-                            <li>Secure key derivation</li>
-                        </ul>
-                        <div class="project-footer">
-                            <span class="project-badge badge-complete"
-                                >Complete</span
-                            >
-                            <a
-                                class="project-link"
-                                href="https://github.com/szymnli/password-manager"
-                                target="_blank"
-                                rel="noopener"
-                            >
-                                github.com ↗
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <div class="row gap-2">
+            <h3>IT Service Desk</h3>
+            <span class="end">Oct 2022 to Mar 2026</span>
+        </div>
+        <p>International Paper · Kraków, hybrid</p>
+        <p class="gap-1">
+            My first proper IT job. I monitored the service desk and the
+            Digital Command Center, logged and triaged incidents and requests,
+            and gave first-line support to users in several countries. When
+            something broke, I worked with internal teams and outside providers
+            to get it running again. It taught me how to prioritize and when to
+            escalate.
+        </p>
 
-        <!-- EDUCATION -->
-        <section id="education">
-            <div class="container">
-                <div class="section-label">05 // Education</div>
-                <h2 class="section-title">Education</h2>
-                <div class="timeline reveal">
-                    <div class="timeline-item">
-                        <div class="timeline-date">
-                            2024 — Present · Wrocław, Poland
-                        </div>
-                        <div class="timeline-role">
-                            B.Eng. Cybersecurity (CBE)
-                        </div>
-                        <div class="timeline-org">
-                            Wrocław University of Science and Technology
-                        </div>
-                        <div class="timeline-desc">
-                            Covers network security, OS security, PKI, digital
-                            forensics, and cryptography. A lot of lab work: Kali
-                            Linux, Wireshark, Volatility 3, Cisco Packet Tracer.
-                            The forensics and OS security courses have been the
-                            most useful so far.
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-date">Notable Labs</div>
-                        <div class="timeline-role">
-                            Security Coursework Highlights
-                        </div>
-                        <div class="timeline-org">
-                            Wrocław University of Science and Technology
-                        </div>
-                        <div class="timeline-desc">
-                            Memory analysis with Volatility 3 (NTLM hash
-                            extraction, privilege escalation investigation) ·
-                            PKI lab — built a local CA and signed personal certs
-                            with OpenSSL · Disk image acquisition with FTK
-                            Imager and ewfmount · Password cracking with John
-                            the Ripper and Hashcat · OSPFv2 and RIPv2 routing
-                            labs in Packet Tracer · Windows Security event log
-                            analysis
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <div class="row gap-2">
+            <h3>IT Technician (internship)</h3>
+            <span class="end">May 2021 to Jun 2021</span>
+        </div>
+        <p>BIGNET · Ruda Śląska</p>
+        <p class="gap-1">
+            Repaired and assembled PCs, set up network devices and helped
+            customers in the shop.
+        </p>
+    </div>
 
-        <!-- CERTIFICATES -->
-        <section id="certificates">
-            <div class="container">
-                <div class="section-label">06 // Certificates</div>
-                <h2 class="section-title">Certifications</h2>
+    <div id="projects" class="gap-6">
+        <h2><span class="num">100</span>Projects</h2>
 
-                <div class="cert-grid reveal">
-                    <div class="cert-card cert-featured">
-                        <div class="cert-issuer">Cisco Systems, Inc.</div>
-                        <div class="cert-name">
-                            CCNA: Enterprise Networking, Security, and Automation
-                        </div>
-                        <div class="cert-year">2026</div>
-                    </div>
+        <div class="row gap-2">
+            <h3><span class="num">01.</span><a href="https://github.com/szymnli/Lynx">Lynx</a></h3>
+            <span class="end">Python</span>
+        </div>
+        <p class="gap-1">
+            A daemon that watches a Linux host for signs of compromise. It
+            keeps SHA-256 baselines of files like <code>/etc/passwd</code> and
+            <code>/etc/sudoers</code> and uses inotify to catch changes live. It
+            polls <code>/proc</code> for new processes, binaries deleted while
+            still running and new SUID files, and streams journald to spot
+            repeated sudo failures. Alerts go to a JSON log, the console or a
+            desktop notification depending on severity. It runs as a systemd
+            service and has CI with lint, pytest and pip-audit.
+        </p>
 
-                    <div class="cert-card cert-featured">
-                        <div class="cert-issuer">Cisco Systems, Inc.</div>
-                        <div class="cert-name">
-                            CCNA: Switching, Routing, and Wireless Essentials
-                        </div>
-                        <div class="cert-year">2026</div>
-                    </div>
+        <div class="row gap-2">
+            <h3><span class="num">02.</span><a href="https://github.com/szymnli/Network-Intrusion-Detection-System">Network Intrusion Detection System</a></h3>
+            <span class="end">Python</span>
+        </div>
+        <p class="gap-1">
+            Captures live traffic with Scapy and detects port scans, SYN
+            floods, ICMP sweeps and DNS lookups for known malicious domains.
+            The blocklist comes from Abuse.ch URLhaus at startup. Logs every
+            packet to CSV and prints an alert summary on exit.
+        </p>
 
-                    <div class="cert-card cert-featured">
-                        <div class="cert-issuer">Cisco Systems, Inc.</div>
-                        <div class="cert-name">
-                            CCNA: Introduction to Networks
-                        </div>
-                        <div class="cert-year">2025</div>
-                    </div>
+        <div class="row gap-2">
+            <h3><span class="num">03.</span><a href="https://github.com/szymnli/szsh">szsh</a></h3>
+            <span class="end">C</span>
+        </div>
+        <p class="gap-1">
+            A Unix shell I wrote from scratch to see what happens when you type
+            a command. It runs programs with fork, execvp and waitpid, supports
+            pipes through dup2, has <code>cd</code> and <code>exit</code>
+            built in, and handles Ctrl+C and Ctrl+D properly.
+        </p>
 
-                    <div class="cert-card cert-featured">
-                        <div class="cert-issuer">
-                            Cambridge Assessment English
-                        </div>
-                        <div class="cert-name">
-                            Cambridge English: Advanced (C1)
-                        </div>
-                        <div class="cert-year">2025</div>
-                    </div>
+        <div class="row gap-2">
+            <h3><span class="num">04.</span><a href="https://github.com/szymnli/CPU-Scheduling-and-Page-Replacement-Algorithm-Simulations">CPU scheduling and page replacement simulations</a></h3>
+            <span class="end">Python</span>
+        </div>
+        <p class="gap-1">
+            Benchmarks FCFS against SJF and FIFO against LRU on different
+            workloads, with matplotlib charts and CSV output.
+        </p>
 
-                    <div class="cert-card">
-                        <div class="cert-issuer">Cisco Systems, Inc.</div>
-                        <div class="cert-name">Python Essentials</div>
-                        <div class="cert-year">2024</div>
-                    </div>
+        <div class="row gap-2">
+            <h3><span class="num">05.</span><a href="https://github.com/szymnli/syshealth">syshealth</a></h3>
+            <span class="end">Bash</span>
+        </div>
+        <p class="gap-1">
+            A quick health report for a Linux box: disk, memory and CPU usage,
+            failed systemd services, failed SSH logins, zombie processes and
+            large files, with warnings when something crosses a threshold.
+        </p>
 
-                    <div class="cert-card">
-                        <div class="cert-issuer">
-                            Regional Examination Board in Jaworzno
-                        </div>
-                        <div class="cert-name">
-                            Professional Qualification EE.08/EE.09
-                        </div>
-                        <div class="cert-year">2021/2022</div>
-                    </div>
+        <div class="row gap-2">
+            <h3><span class="num">06.</span><a href="https://github.com/szymnli/password-manager">password-manager</a></h3>
+            <span class="end">Python</span>
+        </div>
+        <p class="gap-1">
+            An early CLI project. It stores passwords locally behind a master
+            key, generates random passwords and copies them to the clipboard.
+            Entries are encrypted with the cryptmoji library, so they show up
+            as emoji.
+        </p>
 
-                </div>
-            </div>
-        </section>
+        <div class="row gap-2">
+            <h3><span class="num">07.</span><a href="https://github.com/szymnli/dotfiles">dotfiles</a></h3>
+            <span class="end">Shell</span>
+        </div>
+        <p class="gap-1">
+            My Kitty terminal, zsh and Neovim configs with a Bash script to
+            deploy them.
+        </p>
+    </div>
 
-        <!-- CONTACT -->
-        <section id="contact">
-            <div class="container">
-                <div class="section-label" style="justify-content: center">
-                    07 // Contact
-                </div>
-                <h2 class="section-title" style="margin-bottom: 1rem">
-                    Get in Touch
-                </h2>
-                <p class="contact-subtitle">
-                    I'm looking for junior roles and internships in
-                    cybersecurity — SOC, incident response, or security
-                    engineering. Also open to collaborating on security tooling
-                    or open source projects.
-                </p>
-                <div class="contact-links">
-                    <a
-                        class="btn btn-primary"
-                        href="https://www.linkedin.com/in/szymon-linda-279735296"
-                        target="_blank"
-                        rel="noopener"
-                    >
-                        LinkedIn ↗
-                    </a>
-                    <a
-                        class="btn btn-outline"
-                        href="https://github.com/szymnli"
-                        target="_blank"
-                        rel="noopener"
-                    >
-                        GitHub ↗
-                    </a>
-                </div>
-            </div>
-        </section>
+    <div id="education" class="gap-6">
+        <h2><span class="num">101</span>Education</h2>
 
-        <footer>
-            <span>Szymon Linda — 2026</span>
-            <span>HTML / CSS / JS · GitHub Pages</span>
-        </footer>
+        <div class="row gap-2">
+            <h3>B.Eng. Cybersecurity</h3>
+            <span class="end">Oct 2024 to Feb 2028 (expected)</span>
+        </div>
+        <p>Wrocław University of Science and Technology</p>
+        <p class="gap-1">Lab work I've done so far includes:</p>
+        <ul class="gap-1">
+            <li>Memory analysis in Volatility 3 (NTLM hash extraction, privilege escalation)</li>
+            <li>Investigating a simulated Windows intrusion with FTK Imager, Volatility and Wireshark</li>
+            <li>Static and dynamic analysis of a Windows binary and an Android APK</li>
+            <li>Tracing a ransomware infection chain from a pcap</li>
+            <li>Building a local CA and signing certificates with OpenSSL</li>
+            <li>iptables filtering and NAT in Kali VMs</li>
+            <li>Securing and monitoring resources on AWS</li>
+            <li>CTF scenarios on the CDeX platform</li>
+        </ul>
 
-        <script src="index.js"></script>
-    </body>
+        <div class="row gap-2">
+            <h3>Acoustic Engineering</h3>
+            <span class="end">Oct 2022 to Oct 2024</span>
+        </div>
+        <p>AGH University of Kraków</p>
+        <p class="gap-1">
+            Two years of engineering studies before I switched to
+            cybersecurity.
+        </p>
+    </div>
+
+    <div id="certificates" class="gap-6">
+        <div class="row">
+            <h2><span class="num">110</span>Certificates</h2>
+            <h2 class="end"><a href="https://www.credly.com/users/szymon-linda">Credly</a></h2>
+        </div>
+        <ul class="gap-2">
+            <li class="row"><span>AWS Academy Graduate: Cloud Security Foundations</span><span class="end">AWS, Nov 2026</span></li>
+            <li class="row"><span>CCNA: Enterprise Networking, Security, and Automation</span><span class="end">Cisco, Jul 2026</span></li>
+            <li class="row"><span>CCNA: Switching, Routing, and Wireless Essentials</span><span class="end">Cisco, Feb 2026</span></li>
+            <li class="row"><span>CCNA: Introduction to Networks</span><span class="end">Cisco, Jun 2025</span></li>
+            <li class="row"><span>Cambridge English: Advanced, C1</span><span class="end">CEA, 2025</span></li>
+            <li class="row"><span>Akademia Bezpieczeństwa Cyber Mil</span><span class="end">ECSC, Dec 2024</span></li>
+            <li class="row"><span>Python Essentials 1</span><span class="end">Cisco, Nov 2024</span></li>
+            <li class="row"><span>EE.09: building and administering websites and databases</span><span class="end">OKE, Sep 2022</span></li>
+            <li class="row"><span>EE.08: assembling and maintaining computer systems and networks</span><span class="end">OKE, Sep 2021</span></li>
+        </ul>
+    </div>
+
+    <div id="contact" class="gap-6">
+        <h2><span class="num">111</span>Contact</h2>
+        <p class="gap-1">
+            I'm looking for junior roles and internships in security: SOC,
+            incident response, IAM or security engineering. Wrocław hybrid or
+            remote. I'm also happy to help with open source security tools.
+        </p>
+        <p class="gap-1">
+            Email me at <a href="mailto:szymon.linda03@gmail.com">szymon.linda03@gmail.com</a>
+            or message me on <a href="https://www.linkedin.com/in/szymon-linda-279735296">LinkedIn</a>.
+        </p>
+    </div>
+
+    <footer class="gap-6">
+        <p>Szymon Linda, 2026</p>
+    </footer>
+
+</div>
+</main>
+
+<a href="#" class="mark" aria-label="Back to top">SL</a>
+</body>
 </html>
