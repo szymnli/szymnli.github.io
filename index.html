@@ -156,21 +156,28 @@
             <li>ServiceNow</li>
         </ul>
 
+        <h3 class="gap-2">DevOps and cloud</h3>
+        <ul class="gap-1">
+            <li>Azure, Terraform, Ansible</li>
+            <li>Docker, GitHub Actions, Jenkins</li>
+            <li>Prometheus, Grafana</li>
+            <li>AWS security basics</li>
+        </ul>
+
         <h3 class="gap-2">Programming</h3>
         <ul class="gap-1">
             <li>Python</li>
             <li>Bash</li>
             <li>C</li>
-            <li>Git, GitHub Actions</li>
+            <li>Git</li>
         </ul>
 
         <h3 class="gap-2">Systems and networking</h3>
         <ul class="gap-1">
             <li>Linux (Arch, Kali, Debian), systemd</li>
-            <li>QEMU/KVM, Docker</li>
+            <li>QEMU/KVM</li>
             <li>iptables, TCP/IP</li>
             <li>OSPF, RIP, STP, Cisco Packet Tracer</li>
-            <li>AWS security basics (VPC, S3, KMS, CloudTrail)</li>
         </ul>
 
         <h3 class="gap-2">Languages</h3>
@@ -228,7 +235,22 @@
         <h2><span class="num">100</span>Projects</h2>
 
         <div class="row gap-2">
-            <h3><span class="num">A</span><a href="https://github.com/szymnli/Lynx">Lynx</a></h3>
+            <h3><span class="num">A</span><a href="https://github.com/szymnli/predictive-maintenance-platform">Predictive Maintenance Platform</a></h3>
+            <span class="end">Terraform, Ansible</span>
+        </div>
+        <p class="gap-1">
+            A small telemetry platform for simulated machine data, built with
+            FastAPI, PostgreSQL and nginx in Docker Compose. Terraform creates
+            dev, stage and prod on Azure and Ansible configures them. GitHub
+            Actions runs the tests, scans the image with Trivy and publishes
+            it. Jenkins deploys it to dev and stage, then waits for manual
+            approval before prod. Prometheus and Grafana cover monitoring and
+            alerts. In a recovery test I destroyed the dev server, rebuilt it
+            and restored the database from backup.
+        </p>
+
+        <div class="row gap-2">
+            <h3><span class="num">B</span><a href="https://github.com/szymnli/Lynx">Lynx</a></h3>
             <span class="end">Python</span>
         </div>
         <p class="gap-1">
@@ -243,7 +265,7 @@
         </p>
 
         <div class="row gap-2">
-            <h3><span class="num">B</span><a href="https://github.com/szymnli/Network-Intrusion-Detection-System">Network Intrusion Detection System</a></h3>
+            <h3><span class="num">C</span><a href="https://github.com/szymnli/Network-Intrusion-Detection-System">Network Intrusion Detection System</a></h3>
             <span class="end">Python</span>
         </div>
         <p class="gap-1">
@@ -254,7 +276,7 @@
         </p>
 
         <div class="row gap-2">
-            <h3><span class="num">C</span><a href="https://github.com/szymnli/szsh">szsh</a></h3>
+            <h3><span class="num">D</span><a href="https://github.com/szymnli/szsh">szsh</a></h3>
             <span class="end">C</span>
         </div>
         <p class="gap-1">
@@ -262,15 +284,6 @@
             a command. It runs programs with fork, execvp and waitpid, supports
             pipes through dup2, has <code>cd</code> and <code>exit</code>
             built in, and handles Ctrl+C and Ctrl+D properly.
-        </p>
-
-        <div class="row gap-2">
-            <h3><span class="num">D</span><a href="https://github.com/szymnli/CPU-Scheduling-and-Page-Replacement-Algorithm-Simulations">CPU scheduling and page replacement simulations</a></h3>
-            <span class="end">Python</span>
-        </div>
-        <p class="gap-1">
-            Benchmarks FCFS against SJF and FIFO against LRU on different
-            workloads, with matplotlib charts and CSV output.
         </p>
 
         <div class="row gap-2">
